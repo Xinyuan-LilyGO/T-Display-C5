@@ -43,7 +43,7 @@ The LilyGO T-Display-C5 is a development board based on the **ESP32-C5**, featur
 
 | Component     | Version / Notes                              |
 | ------------- | -------------------------------------------- |
-| ESP-IDF       | ≥ v5.3 (ESP32-C5 support required)           |
+| ESP-IDF       | v5.3 (ESP32-C5 support required)            |
 | Arduino ESP32 | Based on ESP-IDF v5.3+                       |
 | LVGL          | v9.2.0 (included)                            |
 | PlatformIO    | Use `develop` branch of platform-espressif32 |
@@ -82,17 +82,24 @@ default_envs = factory   ; change to your desired example name
    - Go to **File → Preferences**, add the following URL to "Additional Boards Manager URLs":
      `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
    - Open **Tools → Board → Boards Manager**, search for and install **esp32** (v3.x+)
-3. Select the board: **Tools → Board → ESP32C5 (or Generic ESP32C5)**
-4. Copy the board configuration from `board/Lilygo-T-Display-C5.json` into Arduino's board definition, or manually configure:
-   - Flash Size: 16MB
-   - Partition Scheme: Default 16MB
-   - PSRAM: Enabled (Quad QIO)
-5. Open `examples/<example_name>/<example_name>.ino`
-6. Copy `include/board_config.h` and the libraries from `lib/` into your Arduino libraries folder or alongside the sketch
-7. Hold down both the `rst` and `boot` buttons simultaneously, then release the `rst` button first, followed by releasing the `boot` button to enter programming mode.
-8. Click **Upload**
+3. Move the libraries from this repository into the Arduino library directory:
+   - In Arduino IDE, open **File → Preferences** and note the **Sketchbook location**.
+   - Close Arduino IDE. Create `<Sketchbook>/libraries/` first if it does not exist.
+   - Copy the files under the repository's `lib` folder into `<Sketchbook>/libraries/`.
+4. Select the board: **Tools → Board → esp32c5 dev module**
+5. Configure the Arduino board options:
 
-> **Note**: The ESP32-C5 requires a recent Arduino ESP32 version. If you encounter issues, PlatformIO is recommended.
+![Arduino board configuration](image/arduino_config.png)
+
+6. Open `examples/<example_name>/<example_name>.ino`
+7. Copy `include/board_config.h` into the same folder as the `.ino` file. Keep the folder name and `.ino` filename the same.
+8. Click the Arduino IDE **Verify** button and wait for compilation to finish.
+9. Hold down both the `rst` and `boot` buttons, then release `rst` first and `boot` second to enter programming mode.
+10. Click **Upload** and wait for the upload to finish.
+
+> **Note**
+> The ESP32-C5 requires a recent Arduino ESP32 version. If you encounter issues, PlatformIO is recommended.
+> If no serial log appears on the USB port, set **USB CDC On Boot** to **Enabled** in the Arduino board options.
 
 ## 📁 Project Structure
 
@@ -105,7 +112,7 @@ T-Display-C5/
 │   ├── lcd/
 │   ├── lvgl/
 │   ├── spi_test/
-│   ├── touch/          # A touch-enabled version is required to run.
+│   ├── touch/          # A touch-enabled version is required to run
 │   ├── voltameter/
 │   └── wifi_sat/
 ├── include/            # Header files (board_config.h)

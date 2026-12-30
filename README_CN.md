@@ -84,17 +84,22 @@ default_envs = factory   ; 改为你想运行的例程名
    - 打开 **文件 > 首选项**，在附加开发板管理器网址中添加：
      `https://espressif.github.io/arduino-esp32/package_esp32_index.json`
    - 打开 **工具 > 开发板 > 开发板管理器**，搜索并安装 **esp32** (v3.x+)
-3. 选择开发板：**Tools > Board > ESP32C5 (或 Generic ESP32C5)**
-4. 复制 `board/Lilygo-T-Display-C5.json` 中的配置到 Arduino 板定义中，或手动配置：
-   - Flash Size: 16MB
-   - Partition Scheme: Default 16MB
-   - PSRAM: Enabled (Quad QIO)
-5. 打开 `examples/<example_name>/<example_name>.ino`
-6. 将 `include/board_config.h` 和 `lib/` 下的库复制到 Arduino 的库目录或项目旁
-7. 同时按住rst和boot按键，先松开rst按键，在松开boot按键，进入烧录模式
-8. 点击 **Upload**
+3. 将本仓库中的库移植到 Arduino 的库目录：
+   - 在 Arduino IDE 中打开 **文件 → 首选项**，记下 **项目文件夹位置（Sketchbook location）**。
+   - 关闭 Arduino IDE。如果目录不存在，先创建 `<Sketchbook>/libraries/`。
+   - 将 `lib`文件夹下的文件复制到 `<Sketchbook>/libraries/` 下。
+4. 选择开发板：**Tools > Board > esp32c5 dev module**
+5. 配置Arduino 板卡选项：
+![alt text](image/arduino_config.png)
+6. 打开 `examples/<example_name>/<example_name>.ino`
+7. 将 `include/board_config.h` 复制到 `.ino` 文件所在的同一目录。文件夹名称和 `.ino` 文件名保持一致。
+8. 点击arduino ide的验证（编译）按钮，等待编译完成。
+9. 同时按住 rst 和 boot 按键，先松开 rst 按键，再松开 boot 按键，进入烧录模式
+10.  点击 **Upload**，等待烧录完成。
 
-> **注意**：ESP32-C5 在 Arduino 中需要较新的支持版本。如遇问题，建议优先使用 PlatformIO。
+> **注意**：
+> ESP32-C5 在 Arduino 中需要较新的支持版本。如遇问题，建议优先使用 PlatformIO。
+> 如果USB端口没有串口日志，请把Arduino 板卡选项的 **USB CDC On Boot** 修改为 **Enable**
 
 ## 📁 项目结构
 
